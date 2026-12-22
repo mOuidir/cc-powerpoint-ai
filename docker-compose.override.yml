@@ -19,6 +19,11 @@ x-backend-dev: &backend-dev
     # (its scripts hold absolute paths to the interpreter, and yours may be a Windows one).
     - /app/.venv
     - storage:/var/lib/starter-storage
+  environment:
+    # Local Docker Desktop/WSL2 issue on this machine: the Typesense 30.2 image
+    # exits immediately (code 139). PostgreSQL full-text search is the starter's
+    # supported fallback, so disable Typesense for local development only.
+    TYPESENSE_ENABLED: "False"
 
 services:
   backend:
