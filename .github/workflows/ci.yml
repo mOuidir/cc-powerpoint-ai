@@ -12,9 +12,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # gitleaks-action@v2 fails on this repo: on the first push it builds a
+      # range "root-commit^..HEAD", but a root commit has no parent, so git
+      # errors out before anything is scanned. Scan the full history instead.
+      - name: Scan secrets (full history)
+        shell: bash
+        run: >-
+          docker run --rm
+          -v "$PWD:/path"
+          ghcr.io/gitleaks/gitleaks:latest
+          detect --source=/path --log-opts="--all" --redact --exit-code 1
 
   compose-config:
     runs-on: ubuntu-latest
