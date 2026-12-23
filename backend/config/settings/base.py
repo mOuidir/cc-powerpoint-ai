@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.documents",
     "apps.library",
     "apps.tasks",
+    "apps.presentations",
     "apps.mailbox",
 ]
 if LDAP_AUTH_ENABLED:
