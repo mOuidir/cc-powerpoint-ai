@@ -21,7 +21,6 @@ Who can do what (decision of THIS app, change it here and nowhere else):
 from __future__ import annotations
 
 import copy
-import hashlib
 import io
 
 from django.db import transaction

@@ -25,7 +25,6 @@ import io
 
 from pptx import Presentation as PptxPresentation
 from pptx.dml.color import RGBColor
-from pptx.enum.text import PP_ALIGN
 from pptx.util import Inches, Pt
 
 from apps.documents import storage
